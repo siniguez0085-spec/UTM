@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tickets Pro</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:radial-gradient(circle at top,#1b1f3a,#0d0f1a);
+    color:white;
+    min-height:100vh;
+}
+
+/* NAVBAR */
+
+.navbar{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    padding:18px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(10px);
+}
+
+.navbar a{
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+    transition:.3s;
+}
+
+.navbar a:hover{
+    color:#00ffe7;
+}
+
+/* HEADER */
+
+header{
+    padding:30px 20px;
+    text-align:center;
+}
+
+header h1{
+    font-size:2.8rem;
+    background:linear-gradient(90deg,#00ffe7,#7c4dff,#ff2e63);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+header p{
+    color:#bdbdbd;
+    margin-top:10px;
+}
+
+/* SEARCH */
+
+.search{
+    display:flex;
+    justify-content:center;
+    margin:20px;
+}
+
+.search input{
+    width:80%;
+    max-width:600px;
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    outline:none;
+    font-size:1rem;
+}
+
+/* STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:20px;
+    padding:20px;
+}
+
+.stat-card{
+    background:rgba(255,255,255,0.06);
+    backdrop-filter:blur(10px);
+    border-radius:18px;
+    padding:20px;
+    text-align:center;
+    border:1px solid rgba(255,255,255,0.1);
+}
+
+.stat-card h2{
+    color:#00ffe7;
+    font-size:2rem;
+}
+
+.stat-card p{
+    margin-top:5px;
+    color:#d0d0d0;
+}
+
+/* GRID */
+
+.container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:20px;
+    padding:20px;
+}
+
+/* CARD */
+
+.card{
+    background:rgba(255,255,255,0.06);
+    backdrop-filter:blur(10px);
+    border-radius:18px;
+    padding:20px;
+    border:1px solid rgba(255,255,255,0.1);
+    transition:.3s;
+    position:relative;
+    overflow:hidden;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 35px rgba(0,0,0,.4);
+}
+
+.card::before{
+    content:'';
+    position:absolute;
+    top:-50%;
+    left:-50%;
+    width:200%;
+    height:200%;
+    background:radial-gradient(circle,rgba(0,255,231,0.12),transparent 60%);
+    transform:rotate(25deg);
+}
+
+/* BADGES */
+
+.badge{
+    display:inline-block;
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:.75rem;
+    font-weight:600;
+}
+
+.urgente{
+    background:#ff2e63;
+    color:white;
+}
+
+.medio{
+    background:#ffb703;
+    color:black;
+}
+
+.bajo{
+    background:#00d084;
+    color:black;
+}
+
+.card h3{
+    margin-top:12px;
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#d8d8d8;
+    margin-bottom:8px;
+}
+
+.status{
+    display:inline-block;
+    margin-top:10px;
+    padding:6px 12px;
+    border-radius:10px;
+    background:rgba(255,255,255,0.12);
+    font-size:.8rem;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:25px;
+    color:#bdbdbd;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    header h1{
+        font-size:2rem;
+    }
+
+    .search input{
+        width:95%;
+    }
+
+    .container{
+        grid-template-columns:1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="index.html">Dashboard</a>
+    <a href="reportar.html">Reportar Incidencia</a>
+    <a href="tickets.html">Tickets</a>
+</nav>
+
+<header>
+    <h1>🎟 Help Desk Dashboard</h1>
+    <p>Gestión y seguimiento de incidencias tecnológicas</p>
+</header>
+
+<div class="search">
+    <input type="text" placeholder="Buscar tickets...">
+</div>
+
+<section class="stats">
+
+    <div class="stat-card">
+        <h2>25</h2>
+        <p>Total Tickets</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>8</h2>
+        <p>Pendientes</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>17</h2>
+        <p>Resueltos</p>
+    </div>
+
+</section>
+
+<main class="container">
+
+    <div class="card">
+        <span class="badge urgente">URGENTE</span>
+
+        <h3>🔐 Error de Login</h3>
+
+        <p>Los usuarios no pueden acceder al sistema institucional.</p>
+
+        <p><strong>Responsable:</strong> Soporte TI</p>
+        <p><strong>Fecha:</strong> 30/06/2026</p>
+
+        <span class="status">En proceso</span>
+    </div>
+
+    <div class="card">
+        <span class="badge medio">MEDIO</span>
+
+        <h3>⚡ Carga Lenta</h3>
+
+        <p>La plataforma presenta lentitud en dispositivos móviles.</p>
+
+        <p><strong>Responsable:</strong> Desarrollo Web</p>
+        <p><strong>Fecha:</strong> 28/06/2026</p>
+
+        <span class="status">Pendiente</span>
+    </div>
+
+    <div class="card">
+        <span class="badge bajo">BAJO</span>
+
+        <h3>🎨 Mejora de Interfaz</h3>
+
+        <p>Actualización de colores y componentes visuales.</p>
+
+        <p><strong>Responsable:</strong> UX/UI</p>
+        <p><strong>Fecha:</strong> 25/06/2026</p>
+
+        <span class="status">Abierto</span>
+    </div>
+
+    <div class="card">
+        <span class="badge urgente">URGENTE</span>
+
+        <h3>💳 Error en Pagos</h3>
+
+        <p>No se procesan pagos con Visa y Mastercard.</p>
+
+        <p><strong>Responsable:</strong> Área Financiera</p>
+        <p><strong>Fecha:</strong> 29/06/2026</p>
+
+        <span class="status">Crítico</span>
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 Sistema Help Desk | Universidad Técnica de Manabí</p>
+</footer>
+
+</body>
+</html>

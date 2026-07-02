@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reportar Incidencia</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:radial-gradient(circle at top,#1b1f3a,#0d0f1a);
+    color:white;
+    min-height:100vh;
+}
+
+.navbar{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    padding:18px;
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(10px);
+}
+
+.navbar a{
+    text-decoration:none;
+    color: white;
+    font-weight:600;
+}
+
+.navbar a:hover{
+    color:#00ffe7;
+}
+
+header{
+    text-align:center;
+    padding:30px 20px;
+}
+
+header h1{
+    font-size:2.5rem;
+    background:linear-gradient(90deg,#00ffe7,#7c4dff,#ff2e63);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+header p{
+    color:#cfcfcf;
+    margin-top:10px;
+}
+
+.form-container{
+    max-width:700px;
+    margin:30px auto;
+    padding:30px;
+    background:rgba(255,255,255,.06);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    border:1px solid rgba(255,255,255,.1);
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    outline:none;
+    font-size:1rem;
+}
+
+textarea{
+    resize:vertical;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    font-size:1rem;
+    font-weight:600;
+    cursor:pointer;
+    background:linear-gradient(90deg,#00ffe7,#7c4dff);
+    color:white;
+    transition:.3s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+}
+
+footer{
+    text-align:center;
+    padding:25px;
+    color:#bdbdbd;
+}
+
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    header h1{
+        font-size:2rem;
+    }
+
+    .form-container{
+        width:95%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="index.html">Dashboard</a>
+    <a href="reportar.html">Reportar Incidencia</a>
+    <a href="tickets.html">Tickets</a>
+</nav>
+
+<header>
+    <h1>📝 Reportar Incidencia</h1>
+    <p>Registre una nueva solicitud de soporte técnico</p>
+</header>
+
+<section class="form-container">
+
+<h2 class="titulo-formulario">Formulario de Reporte</h2>
+
+<form>
+
+<div class="form-group">
+<label>Nombre del Usuario</label>
+<input type="text" placeholder="Ingrese su nombre">
+</div>
+
+<div class="form-group">
+<label>Correo Electrónico</label>
+<input type="email" placeholder="usuario@correo.com">
+</div>
+
+<div class="form-group">
+<label>Categoría</label>
+<select>
+<option>Seleccione una categoría</option>
+<option>Hardware</option>
+<option>Software</option>
+<option>Redes</option>
+<option>Seguridad</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Prioridad</label>
+<select>
+<option>Baja</option>
+<option>Media</option>
+<option>Alta</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Descripción del Problema</label>
+<textarea rows="5" placeholder="Describa la incidencia..."></textarea>
+</div>
+
+<button type="submit">Enviar Ticket</button>
+
+</form>
+
+</section>
+
+<footer>
+<p>© 2026 Sistema Help Desk | Universidad Técnica de Manabí</p>
+</footer>
+
+</body>
+</html>
